@@ -1,5 +1,7 @@
 """
 Change log:
+[#005] 2026-07-19 — Sumeet — Added the `akashdeep` pilot account to both families, giving
+        7 client + 7 admin test accounts (existing 6+6 unchanged).
 [#004] 2026-06-22 — Sumeet — Externalised the pilot passwords out of source: the in-file
         defaults are now non-secret placeholders; the real values come from SEED_CLIENT_PASSWORD
         / SEED_ADMIN_PASSWORD (kept in the gitignored .env) so no real password lives in this
@@ -42,8 +44,22 @@ ADMIN_PASSWORD = os.environ.get("SEED_ADMIN_PASSWORD", "changeme-admin")
 CLIENT_ORG_NAME = "Carnera"
 
 # Local-parts; client users are @getcarnera.com, Unveilix admins are @unveilix.ai.
-CARNERA_CLIENTS = ["bhabani", "sumeet", "piyush", "ankita", "rajesh", "remigius"]
-UNVEILIX_ADMINS = ["bhabani", "sumeet", "piyush", "ankita", "rajesh", "remigius"]
+# [#005] --by Sumeet (2026-07-19)
+# Before: 6 local-parts per family (bhabani, sumeet, piyush, ankita, rajesh, remigius).
+# After: `akashdeep` added to both lists — 7 client + 7 admin pilot accounts.
+# Why: akashdeep joined the pilot and needs both a client-view and an admin-view login.
+#      Upsert-by-email means re-running the seed ADDS the new account and refreshes the
+#      existing ones (passwords re-hashed from SEED_*_PASSWORD) — nothing is deleted and no
+#      tickets are touched. `sumeet@unveilix.ai` stays the FIRST_SUPERUSER from init_db.
+#
+# CARNERA_CLIENTS = ["bhabani", "sumeet", "piyush", "ankita", "rajesh", "remigius"]
+# UNVEILIX_ADMINS = ["bhabani", "sumeet", "piyush", "ankita", "rajesh", "remigius"]
+CARNERA_CLIENTS = [
+    "bhabani", "sumeet", "piyush", "ankita", "rajesh", "remigius", "akashdeep",
+]
+UNVEILIX_ADMINS = [
+    "bhabani", "sumeet", "piyush", "ankita", "rajesh", "remigius", "akashdeep",
+]
 
 
 def _display_name(local: str) -> str:
