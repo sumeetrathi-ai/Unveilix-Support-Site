@@ -9,3 +9,8 @@ node_modules/
 .copier-venv/
 frontend/ui_smoke.mjs
 .copier/
+
+# Local-only production reference / hand-off docs — contain infra details (server IP, S3, IAM
+# key id). The repo is PUBLIC, so these must never be committed. See docs/support-prod.md.
+/docs/support-prod.md
+/docs/DNS-config.md
